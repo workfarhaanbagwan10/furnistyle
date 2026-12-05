@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - FurniStyle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+    /* Resetting default styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(to right, #ffffff 50%, #00b04d 50%);
+}
+
+.login-container {
+    background: #fff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    width: 380px;
+    text-align: center;
+    position: relative;
+}
+
+/* Heading Styling */
+h2 {
+    font-size: 2.5rem;
+    color: #222;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* Form Styling */
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    font-size: 1rem;
+    color: #555;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    transition: border 0.3s ease;
+}
+
+.form-group input:focus {
+    border: 2px solid #00b04d;
+    outline: none;
+}
+
+/* Button Styling */
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.2rem;
+    background-color: #00b04d;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.login-btn:hover {
+    background-color: #008d3a;
+    transform: scale(1.05);
+}
+
+/* Register Link */
+.register-link p {
+    font-size: 0.9rem;
+    color: #555;
+    margin-top: 15px;
+}
+
+.register-link a {
+    text-decoration: none;
+    color: #00b04d;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.register-link a:hover {
+    color: #008d3a;
+}
+    </style>
+    <script>
+        // Optional: you can add client-side validations here if needed
+    </script>
+</head>
+<body>
+
+    <div class="login-container">
+        <form id="loginForm" class="login-form" method="POST" action="{{ url_for('login') }}">
+            <h2>Login</h2>
+            {% if error %}
+            <div style="background:#ffe5e5;color:#b00020;padding:10px;border-radius:6px;margin-bottom:12px;font-weight:600;">
+                {{ error }}
+            </div>
+            {% endif %}
+            <p style="margin-bottom:12px;color:#555;font-size:0.9rem;">Use your credentials to continue.</p>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter your username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="login-btn">Login</button>
+            <div class="register-link">
+                <p>Don't have an account? <a href="register.html">Register</a></p>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

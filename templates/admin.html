@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - FurniStyle</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <style>
+    body { background: #f7f9fb; }
+    .admin-container { max-width: 1200px; margin: 30px auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+    h1 { font-size: 1.8rem; margin-bottom: 20px; color:#00a651; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .card { background: #fff; border: 1px solid #eef2f7; border-radius: 10px; padding: 16px; }
+    .card h2 { font-size: 1.2rem; margin-bottom: 12px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-row-3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; }
+    label { font-weight: 600; font-size: 0.9rem; }
+    input[type="text"], input[type="number"], select { width: 100%; padding: 10px; border: 1px solid #dbe3ee; border-radius: 8px; }
+    .actions { display: flex; gap: 10px; align-items: center; }
+    .btn { padding: 10px 14px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .btn-primary { background: #00b04d; color: white; }
+    .btn-secondary { background: #e6eef7; }
+    .btn:hover { opacity: 0.95; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border-bottom: 1px solid #eef2f7; padding: 10px; font-size: 0.95rem; }
+    th { text-align: left; background: #f0fbf5; color:#067a3a; }
+    .img-preview { width: 60px; height: 45px; object-fit: cover; border-radius: 6px; }
+    .filters { display: grid; grid-template-columns: 1fr 200px 120px; gap: 10px; align-items: end; }
+    /* Dashboard cards */
+    .cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:16px; margin: 10px 0 20px; }
+    .stat { background: linear-gradient(135deg, #00c25b, #02a34d); color:#fff; border-radius:12px; padding:16px; box-shadow:0 8px 20px rgba(0,176,77,0.2); }
+    .stat h3 { font-size:0.95rem; opacity:0.95; }
+    .stat p { font-size:1.6rem; font-weight:800; margin-top:6px; }
+    .search-form { display:flex; flex-wrap: wrap; gap:8px; margin: 4px 0 16px; }
+    .search-form input, .search-form button { padding:10px; border-radius:8px; border:1px solid #dbe3ee; }
+    .search-form button { background:#00b04d; color:#fff; border:none; font-weight:700; }
+  </style>
+</head>
+<body>
+  <div class="admin-container">
+    <h1>Admin Dashboard — FurniStyle</h1>
+
+    <div class="cards">
+      <div class="stat"><h3>Total Products</h3><p>{{ products|length }}</p></div>
+      <div class="stat"><h3>Total Orders</h3><p>{{ orders|length }}</p></div>
+      <div class="stat"><h3>Contacts</h3><p>{{ contact_users|length }}</p></div>
+      <div class="stat"><h3>Revenue</h3><p>₹{{ '%.2f'|format(revenue or 0) }}</p></div>
+    </div>
+
+    <div class="card">
+      <h2>Search Orders</h2>
+      <form class="search-form" method="GET" action="{{ url_for('admin') }}">
+        <input type="text" name="search" placeholder="Search by name/email/product" />
+        <input type="date" name="from_date" />
+        <input type="date" name="to_date" />
+        <button type="submit">Search</button>
+      </form>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Add Product</h2>
+        <form method="POST" action="{{ url_for('admin') }}">
+          <div class="form-row-3">
+            <div>
+              <label>Name</label>
+              <input type="text" name="name" placeholder="Name" required />
+            </div>
+            <div>
+              <label>Price</label>
+              <input type="number" name="price" placeholder="e.g. 12000" step="0.01" required />
+            </div>
+            <div>
+              <label>Category</label>
+              <input type="text" name="category" placeholder="e.g. sofas" />
+            </div>
+          </div>
+          <div class="form-row" style="margin-top: 10px;">
+            <div>
+              <label>Image URL</label>
+              <input type="text" name="image_url" placeholder="https://..." />
+            </div>
+            <div class="actions">
+              <label><input type="checkbox" name="is_featured" /> Featured</label>
+              <button class="btn btn-primary" type="submit">Add</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Search/Filter</h2>
+        <form method="GET" action="{{ url_for('admin') }}" class="filters">
+          <div>
+            <label>Search by name</label>
+            <input type="text" name="q" value="{{ q or '' }}" placeholder="Type to search..." />
+          </div>
+          <div>
+            <label>Category</label>
+            <select name="category">
+              <option value="">All</option>
+              {% for c in categories %}
+                <option value="{{ c }}" {% if category==c %}selected{% endif %}>{{ c or 'Uncategorized' }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div>
+            <button class="btn btn-secondary" type="submit">Apply</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 20px;">
+      <h2>Products</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Featured</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in products %}
+          <tr>
+            <td>{{ p.id }}</td>
+            <td>{% if p.image_url %}<img class="img-preview" src="{{ p.image_url }}" alt="{{ p.name }}" />{% endif %}</td>
+            <td>{{ p.name }}</td>
+            <td>{{ p.category }}</td>
+            <td>₹{{ '%.2f'|format(p.price) }}</td>
+            <td>{{ 'Yes' if p.is_featured else 'No' }}</td>
+          </tr>
+          {% endfor %}
+          {% if products|length == 0 %}
+          <tr><td colspan="6">No products found.</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="card" style="margin-top: 20px;">
+      <h2>Orders</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Contact</th>
+            <th>Address</th>
+            <th>Items</th>
+            <th>Total</th>
+            <th>Payment</th>
+            <th>Placed At</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for o in orders %}
+          <tr>
+            <td>{{ o.id }}</td>
+            <td>{{ o.customer_name }}</td>
+            <td>
+              {{ o.customer_email }}<br/>
+              {{ o.customer_phone }}
+            </td>
+            <td style="max-width:280px;">{{ o.customer_address }}</td>
+            <td>
+              {{ o.items_count }} item(s)
+              <details>
+                <summary>View</summary>
+                <ul>
+                  {% for it in o['items'] %}
+                  <li>{{ it.product_name }} × {{ it.quantity }} — ₹{{ '%.2f'|format(it.price) }}</li>
+                  {% endfor %}
+                </ul>
+              </details>
+            </td>
+            <td>₹{{ '%.2f'|format(o.total) }}</td>
+            <td>{{ o.payment_method }}<br/><small>{{ o.payment_status }}</small></td>
+            <td>{{ o.created_at }}</td>
+          </tr>
+          {% endfor %}
+          {% if orders|length == 0 %}
+          <tr><td colspan="8">No orders yet.</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card" style="margin-top: 20px;">
+      <h2>Contact Submissions</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Message</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in contact_users %}
+          <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.name }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.message }}</td>
+          </tr>
+          {% endfor %}
+          {% if contact_users|length == 0 %}
+          <tr><td colspan="4">No contact messages.</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

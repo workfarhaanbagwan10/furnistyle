@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html>
+  <style>
+      /* 🔹 Brand Section */
+    .brand_section {
+        padding: 60px 0;
+    }
+
+    .brand_section .heading_container h2 {
+        font-size: 2.5rem;
+        color: #222;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .brand_section .heading_container p {
+        font-size: 1rem;
+        color: #666;
+        margin-bottom: 30px;
+    }
+
+    /* 🔹 Product Grid */
+    .brand_container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        justify-content: center;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    /* 🔹 Product Box */
+    .box {
+        background: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .box:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    /* 🔹 Product Image */
+    .img-box img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    /* 🔹 Product Details */
+    .detail-box h6 {
+        font-size: 1.2rem;
+        color: #444;
+        margin-top: 10px;
+    }
+
+    .detail-box .price {
+        font-size: 1.4rem;
+        color: #00b04d;
+        font-weight: bold;
+    }
+
+    /* 🔹 Buttons */
+    .button-box {
+        margin-top: 10px;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .cart-btn, .buy-btn {
+        padding: 10px 15px;
+        font-size: 14px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s ease;
+        font-weight: bold;
+    }
+
+    .cart-btn {
+        background-color: #ff8c00;
+        color: white;
+    }
+
+    .buy-btn {
+        background-color: #00b04d;
+        color: white;
+    }
+
+    .cart-btn:hover {
+        background-color: #e07b00;
+    }
+
+    .buy-btn:hover {
+        background-color: #008d3a;
+    }
+
+
+    /* 🔹 "See More" Button */
+    .brand-btn {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 12px 25px;
+        background: #00b04d;
+        color: #fff;
+        text-decoration: none;
+        font-size: 1.1rem;
+        border-radius: 6px;
+        transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .brand-btn:hover {
+        background: #008d3a;
+        transform: scale(1.05);
+    }
+  
+  /* 🔹 Cart Section */
+.cart_section {
+    background: #f2f2f2; /* Light grey background */
+    padding: 40px 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.cart_section .heading_container h2 {
+    font-size: 2rem;
+    color: #333;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* 🔹 Cart Items */
+.cart-items {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    max-width: 600px;
+}
+
+.cart-items li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.cart-items img {
+    width: 50px;
+    height: 50px;
+    border-radius: 5px;
+    object-fit: cover;
+}
+
+.cart-items .cart-details {
+    flex: 1;
+    text-align: left;
+    margin-left: 10px;
+}
+
+.cart-items .cart-price {
+    font-weight: bold;
+    color: #00b04d;
+}
+
+/* 🔹 Remove Button */
+.cart-items .remove-btn {
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cart-items .remove-btn:hover {
+    background: #e63939;
+}
+
+/* 🔹 Empty Cart Message */
+.empty-cart-msg {
+    font-size: 1.2rem;
+    color: #777;
+    margin-top: 20px;
+}
+
+</style>
+
+
+<head>
+  <!-- Basic -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!-- Mobile Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <!-- Site Metas -->
+  <meta name="keywords" content="" />
+  <meta name="description" content="" />
+  <meta name="author" content="" />
+
+  <title>Furnistyle</title>
+
+  <!-- slider stylesheet -->
+  <link rel="stylesheet" type="text/css"
+    href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.1.3/assets/owl.carousel.min.css" />
+
+  <!-- bootstrap core css -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+
+  <!-- fonts style -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700|Poppins:400,700&display=swap" rel="stylesheet">
+  <!-- Custom styles for this template -->
+  <link href="css/style.css" rel="stylesheet" />
+  <!-- responsive style -->
+  <link href="css/responsive.css" rel="stylesheet" />
+</head>
+
+
+<body class="sub_page">
+  <div class="hero_area">
+    <!-- header section strats -->
+    <header class="header_section">
+      <div class="container-fluid">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+          <div class="logo">
+            FURNISTYLE
+          </div>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav  ">
+              <li class="nav-item ">
+                <a class="nav-link" href="{{ url_for('home') }}">Home <span class="sr-only">(current)</span></a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('about') }}"> About</a>
+              </li>
+              <li class="nav-item active">
+                <a class="nav-link" href="{{ url_for('shop') }}">Shop </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('furniture') }}"> Furniture </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('contact') }}">Contact us</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('admin') }}">Admin</a>
+              </li>
+            </ul>
+            
+          </div>
+          <div>
+            <div class="custom_menu-btn ">
+              <button>
+                <span class=" s-1">
+
+                </span>
+                <span class="s-2">
+
+                </span>
+                <span class="s-3">
+
+                </span>
+              </button>
+            </div>
+          </div>
+
+        </nav>
+      </div>
+    </header>
+    <!-- end header section -->
+  </div>
+
+
+
+  <!-- brand section -->
+
+  <section class="brand_section layout_padding">
+    <div class="container">
+      <div class="heading_container">
+        <h2>
+          Featured Brands
+        </h2>
+      </div>
+      <div class="brand_container layout_padding2">
+        <div class="box">
+          <a href="">
+            <div class="new">
+              <h5>
+                New
+              </h5>
+            </div>
+            <div class="img-box">
+              <img src="https://i.pinimg.com/originals/06/17/a2/0617a2296b5d1befb4d968fa84c4c2a4.jpg" alt="">
+            </div>
+            <div class="detail-box">
+              <h6 class="price">
+                ₹12000
+              </h6>
+              <h6>
+                Chair
+              </h6><br>
+            </div>
+          </a>
+          <div class="button-box">
+            <button class="cart-btn">🛒 Add to Cart</button>
+            <button class="buy-btn">⚡ Buy Now</button>
+          </div>  
+        </div>
+        <div class="box">
+          <a href="">
+            <div class="img-box">
+              <img src="https://th.bing.com/th/id/OIP.SdPE5WFbR2qYrqaPMGedsAHaF7?w=192&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="">
+            </div>
+            <div class="detail-box">
+              <h6 class="price">
+                ₹15000
+              </h6>
+              <h6>
+                Bed
+              </h6><br>
+            </div>
+          </a>
+          <div class="button-box">
+            <button class="cart-btn">🛒 Add to Cart</button>
+            <button class="buy-btn">⚡ Buy Now</button>
+          </div>
+        </div>
+        <div class="box">
+          <a href="">
+            <div class="img-box">
+              <img src="https://th.bing.com/th/id/OIP.2TYPlIP-9nzzs10khNnHUQHaFj?w=243&h=182&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="">
+            </div>
+            <div class="detail-box">
+              <h6 class="price">
+                ₹23000
+              </h6>
+              <h6>
+                Sofa Set
+              </h6><br>
+            </div>
+          </a>
+          <div class="button-box">
+            <button class="cart-btn">🛒 Add to Cart</button>
+            <button class="buy-btn">⚡ Buy Now</button>
+          </div>
+        </div>
+        <div class="box">
+          <a href="">
+            <div class="img-box">
+              <img src="https://th.bing.com/th/id/OIP.P-cOuAiqp3eq_Nhd714SAgHaFj?w=480&h=360&rs=1&pid=ImgDetMain" alt="">
+            </div>
+            <div class="detail-box">
+              <h6 class="price">
+                ₹27000
+              </h6>
+              <h6>
+                Sofa Set 
+              </h6><br>
+            </div>
+          </a>
+          <div class="button-box">
+            <button class="cart-btn">🛒 Add to Cart</button>
+            <button class="buy-btn">⚡ Buy Now</button>
+          </div>
+        </div>
+        <div class="box">
+          <a href="">
+            <div class="img-box">
+              <img src="https://th.bing.com/th/id/OIP.FLLimWf4i7kKGqs5QY1tSwAAAA?rs=1&pid=ImgDetMain" alt="">
+            </div>
+            <div class="detail-box">
+              <h6 class="price">
+                ₹30000
+              </h6>
+              <h6>
+                Sofa Set 
+              </h6><br>
+            </div>
+          </a>
+          <div class="button-box">
+            <button class="cart-btn">🛒 Add to Cart</button>
+            <button class="buy-btn">⚡ Buy Now</button>
+          </div>
+        </div>
+        <div class="box">
+          <a href="">
+            <div class="img-box">
+              <img src="https://i5.walmartimages.com/asr/d5fea1bd-e027-4c71-8e9d-59f18e00f0fa_3.d43f873f2bac018371a7499211cf6ff9.jpeg" alt="">
+            </div>
+            <div class="detail-box">
+              <h6 class="price">
+                ₹32000
+              </h6>
+              <h6>
+                Sofa Set 
+              </h6><br>
+            </div>
+          </a>
+          <div class="button-box">
+            <button class="cart-btn">🛒 Add to Cart</button>
+            <button class="buy-btn">⚡ Buy Now</button>
+          </div>
+        </div>
+        <div class="box">
+          <a href="">
+            <div class="img-box">
+              <img src="https://th.bing.com/th/id/OIP.gP3e1RMcEKOlnL6XdtdrKwAAAA?w=168&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="">
+            </div>
+            <div class="detail-box">
+              <h6 class="price">
+                ₹39000
+              </h6>
+              <h6>
+              Dining Table
+              </h6><br>
+            </div>
+          </a>
+          <div class="button-box">
+            <button class="cart-btn">🛒 Add to Cart</button>
+            <button class="buy-btn">⚡ Buy Now</button>
+          </div>
+        </div>
+      </div>
+      <a href="" class="brand-btn">
+        See More
+      </a>
+    </div>
+  </section>
+
+  <!-- end brand section -->
+
+  <!-- Cart Section -->
+  <section class="cart_section">
+    <div class="container">
+        <div class="heading_container">
+            <h2>🛒 Your Cart</h2>
+        </div>
+        <div class="cart_container">
+            <p class="empty-cart-msg">Your cart is empty.</p>
+            <ul class="cart-items"></ul>
+            <div class="total-section">
+                <h3>Total: ₹<span id="cart-total">0</span></h3>
+            </div>
+            <div class="checkout" style="margin-top: 16px; text-align:left; max-width:600px; margin-left:auto; margin-right:auto;">
+              <h3>Checkout</h3>
+              <form id="checkout-form">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                  <input type="text" id="c-name" placeholder="Full Name" required />
+                  <input type="email" id="c-email" placeholder="Email" required />
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px;">
+                  <input type="text" id="c-phone" placeholder="Phone" />
+                  <input type="text" id="c-address" placeholder="Address" />
+                </div>
+                <div style="margin-top:10px;">
+                  <label style="font-weight:600;">Payment Method</label>
+                  <select id="payment-method" style="width:100%; padding:10px; border:1px solid #dbe3ee; border-radius:8px;">
+                    <option value="COD">Cash on Delivery (COD)</option>
+                    <option value="UPI">UPI</option>
+                    <option value="CARD">Card</option>
+                  </select>
+                </div>
+                <div id="payment-upi" style="display:none; margin-top:10px;">
+                  <input type="text" id="upi-id" placeholder="Enter UPI ID (e.g., name@bank)" />
+                </div>
+                <div id="payment-card" style="display:none; margin-top:10px;">
+                  <input type="text" id="card-number" placeholder="Card Number (last 4 will be stored)" maxlength="19" />
+                </div>
+                <button id="place-order" type="submit" class="buy-btn" style="margin-top:12px; width:100%;">Place Order</button>
+              </form>
+              <p id="order-status" style="margin-top:8px; color:#00b04d; display:none;"></p>
+            </div>
+        </div>
+    </div>
+  </section>
+<br><br>
+
+  <!-- info section -->
+  <section class="info_section layout_padding2">
+    <div class="container">
+      <div class="info_logo">
+        <h2>
+         Furnistyle 
+        </h2>
+      </div>
+      <div class="row">
+
+        <div class="col-md-3">
+          <div class="info_contact">
+            <h5>
+              About Shop
+            </h5>
+            <div>
+              <div class="img-box">
+                <img src="images/location-white.png" width="18px" alt="">
+              </div>
+              <p>
+                Furnistyle,Timber Market,Pune
+              </p>
+            </div>
+            <div>
+              <div class="img-box">
+                <img src="images/telephone-white.png" width="12px" alt="">
+              </div>
+              <p>
+                +918464898279
+              </p>
+            </div>
+            <div>
+              <div class="img-box">
+                <img src="images/envelope-white.png" width="18px" alt="">
+              </div>
+              <p>
+                furnistyle@gmail.com
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="info_info">
+            <h5>
+              Information
+            </h5>
+            <p>
+              Providing High-Quality Furniture Products for Over a Decade
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="info_insta">
+            <h5>
+              Links
+            </h5>
+            <p>Instagram: @furni_style</p>
+            <p>Snapchat: @furni_style</p>
+            <p>Facebook: @furni_style</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="info_form ">
+            <h5>
+              Newsletter
+            </h5>
+            <form action="">
+              <input type="email" placeholder="Enter your email">
+              <button>
+                Subscribe
+              </button>
+            </form>
+            <div class="social_box">
+              <a href="">
+                <img src="images/fb.png" alt="">
+              </a>
+              <a href="">
+                <img src="images/twitter.png" alt="">
+              </a>
+              <a href="">
+                <img src="images/linkedin.png" alt="">
+              </a>
+              <a href="">
+                <img src="images/youtube.png" alt="">
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- end info_section -->
+
+
+  
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.11.6/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+  <script>
+    function formatDate(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function productCardHTML(item) {
+      const price = `₹${Number(item.price).toFixed(2)}`;
+      return `
+        <div class="box">
+          <a href="javascript:void(0)">
+            ${item.is_featured ? `<div class="new"><h5>New</h5></div>` : ''}
+            <div class="img-box">
+              <img src="${item.image_url || ''}" alt="${item.name}">
+            </div>
+            <div class="detail-box">
+              <h6 class="price">${price}</h6>
+              <h6>${item.name}</h6>
+            </div>
+          </a>
+          <div class="button-box">
+            <button class="cart-btn" data-name="${item.name}" data-price="${item.price}" data-img="${item.image_url || ''}">🛒 Add to Cart</button>
+            <button class="buy-btn">⚡ Buy Now</button>
+          </div>
+        </div>
+      `;
+    }
+
+    async function fetchAndRenderProducts(q = '') {
+      const grid = document.getElementById('products-grid');
+      if (!grid) return;
+      grid.innerHTML = '<p>Loading...</p>';
+
+      const today = new Date();
+      const dateTo = formatDate(today);
+      const past = new Date(today);
+      past.setDate(past.getDate() - 60);
+      const dateFrom = formatDate(past);
+
+      const params = new URLSearchParams();
+      params.append('date_from', dateFrom);
+      params.append('date_to', dateTo);
+      if (q) params.append('q', q);
+
+      try {
+        const res = await fetch(`/api/products?${params.toString()}`);
+        const items = await res.json();
+        if (!Array.isArray(items) || items.length === 0) {
+          grid.innerHTML = '<p class="empty-cart-msg">No products found in the last 60 days.</p>';
+          return;
+        }
+        grid.innerHTML = items.map(productCardHTML).join('');
+
+        // Re-bind cart buttons using existing cart logic below
+        document.querySelectorAll('#products-grid .cart-btn').forEach((btn) => {
+          btn.addEventListener('click', function () {
+            const name = this.getAttribute('data-name');
+            const price = this.getAttribute('data-price');
+            const img = this.getAttribute('data-img');
+            addToCart(name, price, img);
+          });
+        });
+      } catch (e) {
+        console.error(e);
+        grid.innerHTML = '<p class="empty-cart-msg">Failed to load products.</p>';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      // Initial load (last 60 days)
+      fetchAndRenderProducts('');
+
+      // Search handler
+      const form = document.getElementById('searchForm');
+      const input = document.getElementById('searchInput');
+      if (form && input) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          fetchAndRenderProducts(input.value.trim());
+        });
+      }
+    });
+  </script>
+
+  <script>
+    let cart = [];
+
+    function addToCart(name, price, imgSrc) {
+        cart.push({ name, price: parseFloat(price), imgSrc });
+        updateCart();
+    }
+
+    function updateCart() {
+        const cartList = document.querySelector(".cart-items");
+        const emptyMsg = document.querySelector(".empty-cart-msg");
+        const totalAmount = document.getElementById("cart-total");
+        cartList.innerHTML = "";
+
+        if (cart.length === 0) {
+            emptyMsg.style.display = "block";
+            totalAmount.innerText = "0";
+        } else {
+            emptyMsg.style.display = "none";
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                const li = document.createElement("li");
+                li.innerHTML = `
+                    <img src="${item.imgSrc}" alt="${item.name}">
+                    <div class="cart-details">
+                        <h6>${item.name}</h6>
+                        <p class="cart-price">₹${item.price.toFixed(2)}</p>
+                    </div>
+                    <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
+                `;
+                cartList.appendChild(li);
+            });
+            totalAmount.innerText = total.toFixed(2);
+        }
+    }
+
+    function removeFromCart(index) {
+        cart.splice(index, 1);
+        updateCart();
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".cart-btn").forEach((button) => {
+            button.addEventListener("click", function () {
+                const productBox = this.closest(".box");
+                const productName = productBox.querySelector(".detail-box h6").innerText;
+                const productPrice = productBox.querySelector(".price").innerText.replace("₹", "").trim();
+                const productImg = productBox.querySelector(".img-box img").src;
+                addToCart(productName, productPrice, productImg);
+            });
+        });
+        const form = document.getElementById('checkout-form');
+        if (form) {
+          // Toggle payment fields
+          const methodSel = document.getElementById('payment-method');
+          const upiBox = document.getElementById('payment-upi');
+          const cardBox = document.getElementById('payment-card');
+          const upiInput = document.getElementById('upi-id');
+          const cardInput = document.getElementById('card-number');
+          function updatePaymentVisibility(){
+            const val = (methodSel.value || 'COD').toUpperCase();
+            upiBox.style.display = val === 'UPI' ? 'block' : 'none';
+            cardBox.style.display = val === 'CARD' ? 'block' : 'none';
+          }
+          methodSel.addEventListener('change', updatePaymentVisibility);
+          updatePaymentVisibility();
+
+          form.addEventListener('submit', async function(e){
+            e.preventDefault();
+            if (cart.length === 0) { alert('Cart is empty'); return; }
+            // Build payment payload
+            const method = (methodSel.value || 'COD').toUpperCase();
+            let details = '';
+            if (method === 'UPI') {
+              details = (upiInput.value || '').trim();
+            } else if (method === 'CARD') {
+              const digits = (cardInput.value || '').replace(/\D/g, '');
+              const last4 = digits.slice(-4);
+              details = last4 ? `**** **** **** ${last4}` : '';
+            }
+            const payload = {
+              user: {
+                name: document.getElementById('c-name').value.trim(),
+                email: document.getElementById('c-email').value.trim(),
+                phone: document.getElementById('c-phone').value.trim(),
+                address: document.getElementById('c-address').value.trim()
+              },
+              items: cart.map(it => ({ name: it.name, price: it.price, quantity: 1, image_url: it.imgSrc })),
+              payment: {
+                method,
+                details
+              }
+            };
+            try {
+              const res = await fetch('/api/orders', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+              });
+              const data = await res.json();
+              if (!res.ok) { throw new Error(data.error || 'Order failed'); }
+              cart = [];
+              updateCart();
+              const status = document.getElementById('order-status');
+              status.style.display = 'block';
+              status.textContent = `Order #${data.order_id} placed successfully. Total ₹${Number(data.total).toFixed(2)} (Payment: ${data.payment?.method || 'N/A'} - ${data.payment?.status || 'pending'})`;
+              form.reset();
+              updatePaymentVisibility();
+            } catch(err) {
+              alert(err.message);
+            }
+          });
+        }
+    });
+</script>
+</body>
+
+</html>
